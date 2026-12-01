@@ -73,17 +73,29 @@ public class OfflineAiActionsTests
     {
         const string customPrompt = "You translate medical device documentation for clinicians.";
         var file = _files.Add("custom.xlf", TwoUntranslatedSegments);
+        var glossary = _files.Add("glossary.tbx", global::Tests.Anthropic.ChatOfflineTests.TwoEntryGlossary);
         var provider = new RecordingLlmClient(_ => "not json");
         var actions = new FakeProviderTranslationActions(Context(), _files, provider);
 
-        await actions.Translate(
+        var result = await actions.Translate(
             new ModelIdentifier { Model = "claude-sonnet-5" },
-            new TranslateContentRequest { File = file, TargetLanguage = "de", SystemPrompt = customPrompt, GenerateDocumentSummary = false },
+            new TranslateContentRequest
+            {
+                File = file,
+                TargetLanguage = "de",
+                SystemPrompt = customPrompt,
+                Glossary = glossary,
+                FilterGlossary = false,
+                GenerateDocumentSummary = false
+            },
             new OptionalSkillRequest());
 
         Assert.IsNotEmpty(provider.Requests);
         Assert.IsTrue(provider.Requests.All(request => request.SystemPrompt.StartsWith(customPrompt)));
         Assert.IsTrue(provider.Requests.All(request => request.SystemPrompt.Contains("### OUTPUT FORMAT (STRICT)")));
+        StringAssert.Contains(result.SystemPrompt, "Katze");
+        Assert.AreEqual(provider.Requests[0].SystemPrompt, result.SystemPrompt);
+        CollectionAssert.AreEqual(provider.Requests.Select(request => request.UserPrompt).ToArray(), result.Prompts);
     }
 
     // Truncation recovery depends on the provider's stop reason; usage keeps Anthropic's cache counters.

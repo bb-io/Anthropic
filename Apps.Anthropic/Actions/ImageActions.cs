@@ -125,6 +125,8 @@ public class ImageActions(InvocationContext invocationContext, IFileManagementCl
 
         return new ExtractLocalizableContentFromImageResponse
         {
+            SystemPrompt = string.Empty,
+            UserPrompt = prompt,
             File = file,
             SourceLanguage = sourceLanguage,
             SegmentsCount = segments.Count,

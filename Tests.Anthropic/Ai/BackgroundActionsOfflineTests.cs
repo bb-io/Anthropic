@@ -51,6 +51,8 @@ public class BackgroundActionsOfflineTests
         Assert.AreEqual(1, started.RequestsCount);
         Assert.AreEqual(2, started.SegmentsToProcessCount);
         Assert.IsFalse(string.IsNullOrWhiteSpace(started.SystemPrompt));
+        Assert.HasCount(started.RequestsCount, started.Prompts);
+        Assert.IsTrue(started.Prompts.All(prompt => prompt.Contains("\"id\"")));
 
         _batch.State = BatchJobState.Completed;
         var downloaded = await Background().DownloadContentFromBackground(

@@ -12,6 +12,9 @@ public class ReviewContentResponse : IReviewFileOutput
 
     [Display("Prompts", Description = "User prompts sent to Anthropic, one per request.")]
     public List<string> Prompts { get; set; } = [];
+
+    [Display("System prompt", Description = "System prompt sent to Anthropic, including the glossary terms selected for this request.")]
+    public string SystemPrompt { get; set; } = string.Empty;
     
     public int TotalSegmentsProcessed { get; set; }
     

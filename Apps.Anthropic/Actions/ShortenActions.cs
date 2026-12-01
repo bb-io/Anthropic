@@ -53,6 +53,8 @@ public class ShortenActions(InvocationContext invocationContext, IFileManagement
         return new ShortenContentResponse
         {
             File = await UploadAsync(result.File),
+            SystemPrompt = result.Content.SystemPrompt ?? string.Empty,
+            Prompts = UserPrompts(result.Content),
             UnitsWithLimit = shorten.UnitsWithLimit,
             UnitsOverLimit = shorten.UnitsOverLimit,
             UnitsShortened = shorten.UnitsShortened,
@@ -90,6 +92,7 @@ public class ShortenActions(InvocationContext invocationContext, IFileManagement
         {
             ShortenedText = result.Text,
             SystemPrompt = result.Content.SystemPrompt ?? string.Empty,
+            UserPrompt = string.Join(Environment.NewLine, UserPrompts(result.Content)),
             Usage = ToUsage(result.Content.Usage, client)
         };
     }

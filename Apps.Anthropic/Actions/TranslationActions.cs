@@ -49,6 +49,7 @@ public class TranslationActions(InvocationContext invocationContext, IFileManage
             File = await UploadAsync(result.File),
             Usage = ToUsage(content.Usage, client),
             Prompts = UserPrompts(content),
+            SystemPrompt = content.SystemPrompt ?? string.Empty,
             TotalSegmentsCount = content.TotalSegments,
             TotalWordsCount = content.TotalWords,
             UpdatedSegmentsCount = content.UpdatedSegments,

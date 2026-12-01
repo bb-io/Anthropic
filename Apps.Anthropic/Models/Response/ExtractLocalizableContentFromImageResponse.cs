@@ -5,6 +5,12 @@ namespace Apps.Anthropic.Models.Response;
 
 public class ExtractLocalizableContentFromImageResponse
 {
+    [Display("System prompt")]
+    public string SystemPrompt { get; set; } = string.Empty;
+
+    [Display("User prompt")]
+    public string UserPrompt { get; set; } = string.Empty;
+
     [Display("File")]
     public FileReference File { get; set; } = new();
 

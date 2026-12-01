@@ -7,6 +7,12 @@ public class ShortenContentResponse
 {
     public FileReference File { get; set; } = new();
 
+    [Display("System prompt", Description = "System prompt sent to Anthropic, including the glossary terms selected for this request.")]
+    public string SystemPrompt { get; set; } = string.Empty;
+
+    [Display("Prompts", Description = "User prompts sent to Anthropic, one per request or shortening attempt.")]
+    public List<string> Prompts { get; set; } = [];
+
     [Display("Units with length limit")]
     public int UnitsWithLimit { get; set; }
 

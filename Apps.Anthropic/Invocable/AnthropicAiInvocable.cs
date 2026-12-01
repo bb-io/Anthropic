@@ -58,6 +58,7 @@ public class AnthropicAiInvocable(InvocationContext invocationContext, IFileMana
             SegmentsToProcessCount = content.ProcessableSegments,
             RequestsCount = started.Requests,
             SystemPrompt = content.SystemPrompt ?? string.Empty,
+            Prompts = UserPrompts(content),
             Usage = ToUsage(content.Usage, client)
         };
     }

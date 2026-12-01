@@ -48,6 +48,7 @@ public class EditActions(InvocationContext invocationContext, IFileManagementCli
             File = await UploadAsync(result.File),
             Usage = ToUsage(content.Usage, client),
             Prompts = UserPrompts(content),
+            SystemPrompt = content.SystemPrompt ?? string.Empty,
             TotalSegmentsReviewed = content.ProcessableSegments,
             TotalWordsReviewed = content.ProcessableWords,
             TotalSegmentsUpdated = content.UpdatedSegments,
