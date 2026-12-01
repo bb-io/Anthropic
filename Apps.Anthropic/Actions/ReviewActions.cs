@@ -51,6 +51,7 @@ public class ReviewActions(InvocationContext invocationContext, IFileManagementC
             File = await UploadAsync(result.File),
             Usage = ToUsage(content.Usage, client),
             Prompts = UserPrompts(content),
+            SystemPrompt = content.SystemPrompt ?? string.Empty,
             TotalSegmentsProcessed = content.ProcessableSegments,
             TotalSegmentsFinalized = review.Finalized,
             TotalSegmentsUnderThreshhold = review.UnderThreshold,

@@ -22,7 +22,12 @@ public class AiUtilities(InvocationContext invocationContext, IFileManagementCli
         GlossaryRequest glossaryRequest)
     {
         var body = await BuildMessageRequest(modelIdentifier, input, glossaryRequest);
-        return await Client.ExecuteChat(body);
+        var response = await Client.ExecuteChat(body);
+        response.SystemPrompt = body.System;
+        response.UserPrompt = string.Join(Environment.NewLine, body.Messages
+            .Where(message => string.Equals(message.Role, "user", StringComparison.OrdinalIgnoreCase))
+            .Select(message => message.Content));
+        return response;
     }
 
     internal async Task<MessageRequest> BuildMessageRequest(

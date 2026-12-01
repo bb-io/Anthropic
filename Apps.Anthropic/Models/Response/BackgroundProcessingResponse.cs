@@ -29,6 +29,9 @@ public class BackgroundProcessingResponse
     [Display("System prompt")]
     public string SystemPrompt { get; set; } = string.Empty;
 
+    [Display("Prompts", Description = "User prompts submitted in the background batch, one per request.")]
+    public List<string> Prompts { get; set; } = [];
+
     [Display("Usage", Description = "Tokens used before the batch was submitted: source language detection and the document summary.")]
     public UsageResponse Usage { get; set; } = new();
 }

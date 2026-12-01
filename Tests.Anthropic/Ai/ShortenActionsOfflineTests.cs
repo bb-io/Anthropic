@@ -48,6 +48,8 @@ public class ShortenActionsOfflineTests
         var segment = xliff.Descendants(xliff.Root!.Name.Namespace + "segment").Single();
         Assert.AreEqual("Kurz", segment.Element(segment.Name.Namespace + "target")?.Value);
         Assert.AreEqual("translated", (string?)segment.Attribute("state"));
+        Assert.AreEqual(client.Requests.Single().SystemPrompt, result.SystemPrompt);
+        CollectionAssert.AreEqual(client.Requests.Select(request => request.UserPrompt).ToArray(), result.Prompts);
     }
 
     [TestMethod]
@@ -62,6 +64,8 @@ public class ShortenActionsOfflineTests
         CollectionAssert.AreEqual(new[] { 6, 5 }, client.Limits);
         Assert.AreEqual(20, result.Usage.InputTokens);
         Assert.AreEqual(10, result.Usage.OutputTokens);
+        Assert.AreEqual(client.Requests.First().SystemPrompt, result.SystemPrompt);
+        Assert.AreEqual(string.Join(Environment.NewLine, client.Requests.Select(request => request.UserPrompt)), result.UserPrompt);
     }
 
     [TestMethod]
@@ -95,11 +99,14 @@ public class ShortenActionsOfflineTests
 
         public List<int> Limits { get; } = [];
 
+        public List<LlmRequest> Requests { get; } = [];
+
         public LlmCapabilities Capabilities { get; } = new(
             SupportsStructuredOutput: false, ContextTokens: 128_000, MaxOutputTokens: 16_384);
 
         public Task<LlmResponse> CompleteAsync(LlmRequest request, CancellationToken cancellationToken)
         {
+            Requests.Add(request);
             var start = request.UserPrompt.IndexOf('[');
             var end = request.UserPrompt.LastIndexOf(']');
             var item = JArray.Parse(request.UserPrompt[start..(end + 1)]).Single();
